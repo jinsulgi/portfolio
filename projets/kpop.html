@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anglicisation de la K‑pop — Morgane</title>
+  <meta name="description" content="Étude de l'anglicisation des paroles K-pop entre 2000 et 2022 à partir de 30 462 chansons du corpus Genius.">
+  <meta name="theme-color" content="#2f7d4f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="hero">
+    <div class="container">
+      <a class="back" href="../index.html#projets">← Retour aux projets</a>
+      <p class="eyebrow">Projet personnel · 2026</p>
+      <h1>Anglicisation des paroles K&#8209;pop (2000–2022)</h1>
+      <p class="question">La K&#8209;pop s'est-elle significativement anglicisée entre 2000 et 2022&nbsp;?</p>
+      <p class="meta">Python · pandas · spaCy · SciPy · Matplotlib</p>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <section>
+      <h2>En bref</h2>
+      <ul class="stats">
+        <li><strong>5&nbsp;M+</strong><span>chansons dans le dataset source</span></li>
+        <li><strong>30&nbsp;462</strong><span>chansons K&#8209;pop retenues</span></li>
+        <li><strong>728</strong><span>artistes</span></li>
+        <li><strong>23&nbsp;ans</strong><span>de paroles analysées</span></li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>Contexte</h2>
+      <p>
+        Depuis les années 2000, la K&#8209;pop mélange volontiers le coréen et l'anglais,
+        parfois dans un même vers&nbsp;: c'est le <em>code-switching</em>. Des travaux
+        (Lee, 2004&nbsp;; Barnes-Sadler et al., 2025) montrent que la part d'anglais a augmenté
+        dans les albums classés en Corée. J'ai voulu tester cette tendance sur un autre corpus&nbsp;:
+        les paroles publiées sur <strong>Genius</strong>, qui reflètent plutôt la K&#8209;pop
+        telle qu'elle est écoutée à l'international.
+      </p>
+      <p>Deux hypothèses&nbsp;:</p>
+      <ul>
+        <li><strong>H1 (quantité)</strong> — la proportion d'anglais dans les paroles augmente.</li>
+        <li><strong>H2 (qualité)</strong> — le vocabulaire anglais utilisé devient plus varié.</li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>Données</h2>
+      <p>
+        Point de départ&nbsp;: le dataset Kaggle <em>Genius Song Lyrics with Language Information</em>
+        (plus de 5 millions de chansons, 8&nbsp;Go), où la langue de chaque chanson est détectée
+        automatiquement (cld3 et fastText).
+      </p>
+      <p>
+        Genius n'a pas d'étiquette «&nbsp;K&#8209;pop&nbsp;». J'ai donc identifié les artistes
+        par la langue de leurs chansons&nbsp;: un artiste est retenu s'il a au moins
+        <strong>13 chansons détectées comme coréennes</strong>. J'ai ensuite gardé
+        <em>toutes</em> leurs chansons, y compris celles entièrement en anglais, puis restreint
+        la période à 2000–2022. Résultat&nbsp;: 30&nbsp;462 chansons de 728 artistes.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>Méthode</h2>
+      <p>Trois mesures calculées pour chaque chanson, en une seule passe de tokenisation (spaCy)&nbsp;:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Mesure</th><th>Calcul</th><th>Ce qu'elle mesure</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ratio de mots</td><td>mots en alphabet latin / mots totaux</td><td>part des <em>mots</em> en anglais</td></tr>
+            <tr><td>Ratio de caractères</td><td>caractères latins / caractères totaux</td><td>place occupée par l'anglais dans le texte</td></tr>
+            <tr><td>TTR anglais</td><td>mots anglais différents / mots anglais totaux</td><td>variété du vocabulaire anglais</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Pour chaque mesure&nbsp;: moyenne par année, corrélation de Spearman, régression linéaire
+        sur toute la période, puis régressions séparées sur 2000–2012 et 2013–2022 pour voir
+        si le rythme change. Seuil de significativité&nbsp;: p&nbsp;&lt;&nbsp;0,05.
+      </p>
+    </section>
+
+    <section>
+      <h2>Résultats</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Hypothèse</th><th>Mesure</th><th>ρ de Spearman</th><th>p</th><th>Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>H1</td><td>Ratio de mots</td><td>+0,60</td><td>0,003</td><td class="verdict-ok">Hausse significative</td></tr>
+            <tr><td>H1</td><td>Ratio de caractères</td><td>+0,62</td><td>0,002</td><td class="verdict-ok">Confirme</td></tr>
+            <tr><td>H2</td><td>TTR anglais</td><td>−0,68</td><td>0,0004</td><td class="verdict-no">Baisse significative</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="../images/kpop-ratio-mots.png" width="1290" height="490" loading="lazy"
+             alt="Courbe de la proportion moyenne de mots anglais par année, de 0,27 en 2000 à environ 0,42 en 2012, puis un plateau entre 0,33 et 0,41 jusqu'en 2022.">
+        <figcaption>Proportion de mots anglais par année&nbsp;: forte hausse jusqu'en 2012, puis plateau.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3>H1 confirmée&nbsp;: plus d'anglais, en deux temps</h3>
+        <ul>
+          <li><strong>2000–2012&nbsp;: forte hausse</strong> (R²&nbsp;=&nbsp;0,44, p&nbsp;=&nbsp;0,014), au moment où la K&#8209;pop s'exporte.</li>
+          <li><strong>2013–2022&nbsp;: plateau</strong> autour de 35 à 42&nbsp;% de mots anglais, sans tendance significative. Le mélange des langues est devenu une norme stable.</li>
+        </ul>
+        <p>
+          Les deux mesures (mots et caractères) vont dans le même sens&nbsp;: la hausse ne vient
+          pas seulement de petits mots répétés.
+        </p>
+      </div>
+
+      <figure>
+        <img src="../images/kpop-ttr.png" width="1290" height="490" loading="lazy"
+             alt="Courbe de la variété du vocabulaire anglais (TTR) par année, qui baisse d'environ 0,47 en 2000 à 0,39 en 2022.">
+        <figcaption>Variété du vocabulaire anglais (TTR) par année&nbsp;: baisse régulière.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3>H2 infirmée&nbsp;: un anglais plus présent, mais moins varié</h3>
+        <p>
+          Plus la K&#8209;pop utilise d'anglais, moins ce vocabulaire est varié. Deux explications
+          possibles&nbsp;: un effet mécanique (le TTR baisse quand le texte s'allonge), et une
+          standardisation autour de quelques mots efficaces à l'international
+          (<em>baby</em>, <em>love</em>, <em>yeah</em>, <em>go</em>…).
+        </p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>Limites</h2>
+      <ul>
+        <li>Genius sur-représente les artistes les plus internationaux.</li>
+        <li>Un mot coréen écrit en alphabet latin (<em>daebak</em>, <em>noona</em>) est compté comme anglais.</li>
+        <li>Le TTR dépend de la longueur du texte&nbsp;: une mesure comme le MTLD serait plus robuste.</li>
+        <li>Les années 2000–2008 comptent peu de chansons, donc des moyennes plus instables.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="links">
+        <a class="button" href="https://github.com/jinsulgi/2026-projet-personnel-LPSDD-AHMEDALI-Morgane">Voir le code sur GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>© 2026 Morgane</p>
+  </footer>
+</body>
+</html>

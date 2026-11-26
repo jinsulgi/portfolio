@@ -4,8 +4,14 @@ Site vitrine de mes projets en science des données, en HTML/CSS simple (aucune 
 
 ## Contenu
 
-- `index.html` : la page (à propos, projets, compétences, contact)
+- `index.html` : l'accueil (à propos, projets, compétences, contact)
+- `projets/` : une page détaillée par projet (question, données, méthode, résultats, limites)
+  - `kpop.html` : anglicisation des paroles K-pop (2000–2022)
+  - `twitch.html` : qui regarde Twitch ?
+  - `doctissimo.html` : Doctissimo et le COVID-19
+- `images/` : les graphiques issus des notebooks de chaque projet
 - `style.css` : la mise en forme, avec thème sombre automatique
+- `favicon.svg` : l'icône d'onglet
 
 ## Voir le site en ligne avec GitHub Pages
 
@@ -16,7 +22,8 @@ Site vitrine de mes projets en science des données, en HTML/CSS simple (aucune 
 Le site sera disponible quelques minutes plus tard à l'adresse
 `https://jinsulgi.github.io/portfolio/`.
 
-## Modifier le contenu
+## Ajouter un projet
 
-Les passages marqués `<!-- À compléter -->` ou `<!-- À personnaliser -->` dans
-`index.html` sont à remplir avant de partager le site.
+1. Copier une page de `projets/` et remplacer son contenu
+2. Exporter les graphiques du notebook en PNG dans `images/`
+3. Ajouter une carte dans la section « Projets » de `index.html`

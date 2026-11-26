@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctissimo et le COVID‑19 — Morgane</title>
+  <meta name="description" content="Le COVID-19 a-t-il changé la vulgarisation médicale ? Analyse de près de 80 000 articles Doctissimo collectés par web scraping.">
+  <meta name="theme-color" content="#2f7d4f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="hero">
+    <div class="container">
+      <a class="back" href="../index.html#projets">← Retour aux projets</a>
+      <p class="eyebrow">Projet universitaire · mai 2025</p>
+      <h1>Doctissimo et le COVID&#8209;19</h1>
+      <p class="question">La pandémie a-t-elle changé la fréquence et les sujets des articles de vulgarisation médicale&nbsp;?</p>
+      <p class="meta">Python · requests · BeautifulSoup · pandas · statsmodels · rapport rédigé en anglais</p>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <section>
+      <h2>En bref</h2>
+      <ul class="stats">
+        <li><strong>801</strong><span>sitemaps parcourus</span></li>
+        <li><strong>79&nbsp;708</strong><span>articles collectés</span></li>
+        <li><strong>14</strong><span>catégories médicales</span></li>
+        <li><strong>3</strong><span>périodes comparées</span></li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>Contexte</h2>
+      <p>
+        Pendant la pandémie, la demande d'informations médicales accessibles a explosé et la
+        production scientifique s'est accélérée. Je me suis demandé si cela se voyait dans les
+        articles d'un grand site grand public, Doctissimo.
+      </p>
+      <p>Deux prédictions&nbsp;:</p>
+      <ul>
+        <li><strong>P1</strong> — le nombre moyen d'articles publiés diffère selon la période.</li>
+        <li><strong>P2</strong> — seules certaines catégories de maladies ont augmenté.</li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>Collecte des données</h2>
+      <ul>
+        <li><strong>Web scraping</strong>&nbsp;: j'ai écrit un script (requests, BeautifulSoup) qui parcourt les 801 sitemaps du site et récupère le titre, la date, l'auteur et la description de chaque article.</li>
+        <li><strong>Classement par sujet</strong>&nbsp;: j'ai construit un dictionnaire de termes médicaux pour classer chaque article dans une catégorie, d'abord à partir du titre, puis de la description si besoin.</li>
+        <li><strong>Périodes</strong>&nbsp;: avant COVID (avant 2020), COVID (2020–2021), après COVID (à partir de 2022).</li>
+      </ul>
+    </section>
+
+    <figure>
+      <img src="../images/doctissimo-categories-periodes.png" width="1583" height="684" loading="lazy"
+           alt="À gauche, le nombre d'articles par catégorie, mené par « Hygiène de vie et prévention » avec plus de 10 000 articles. À droite, le nombre moyen d'articles par an, qui augmente d'avant COVID à après COVID.">
+      <figcaption>(a) Nombre d'articles par catégorie&nbsp;; (b) nombre moyen d'articles par an selon la période.</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>Méthode</h2>
+      <p>Une ANOVA à deux facteurs, avec interaction&nbsp;:</p>
+      <p><em>Nombre d'articles = μ + période + catégorie + (période × catégorie) + ε</em></p>
+      <p>
+        J'ai aussi vérifié les conditions du modèle&nbsp;: normalité des résidus (Shapiro-Wilk)
+        et homogénéité de leur variance (Breusch-Pagan et test F).
+      </p>
+    </section>
+
+    <section>
+      <h2>Résultats</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Facteur</th><th>F</th><th>p</th><th>Effet</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Catégorie</td><td>6,15</td><td>&lt;&nbsp;0,001</td><td class="verdict-ok">Significatif</td></tr>
+            <tr><td>Période</td><td>5,56</td><td>0,004</td><td class="verdict-ok">Significatif</td></tr>
+            <tr><td>Catégorie × période</td><td>0,89</td><td>0,621</td><td class="verdict-no">Non significatif</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure>
+        <img src="../images/doctissimo-categorie-x-periode.png" width="1400" height="619" loading="lazy"
+             alt="Diagramme en barres du nombre moyen d'articles par catégorie et par période. La plupart des catégories augmentent après COVID ; les maladies infectieuses atteignent leur maximum pendant la période COVID.">
+        <figcaption>Nombre moyen d'articles par catégorie et par période.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <ul>
+          <li><strong>P1 confirmée</strong>&nbsp;: le nombre d'articles varie selon la période, et il est le plus élevé après la pandémie.</li>
+          <li><strong>P2 non confirmée</strong>&nbsp;: l'évolution entre les périodes ne dépend pas significativement de la catégorie. Les maladies infectieuses culminent bien pendant le COVID sur le graphique, mais l'effet d'ensemble n'est pas significatif.</li>
+        </ul>
+        <p>Le modèle explique environ 27&nbsp;% des différences (R²&nbsp;=&nbsp;0,27).</p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>Limites et pistes</h2>
+      <ul>
+        <li>Les résidus ne suivent pas une loi normale (W&nbsp;=&nbsp;0,60). Avec 351 observations, l'ANOVA reste assez fiable, mais les résultats sont à lire avec prudence.</li>
+        <li>Un classement par dictionnaire reste approximatif&nbsp;: un modèle de machine learning entraîné sur le texte des articles pourrait être plus précis.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="links">
+        <a class="button" href="https://github.com/jinsulgi/Doctissimo-Articles-Analysis">Voir le code et le rapport sur GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>© 2026 Morgane</p>
+  </footer>
+</body>
+</html>

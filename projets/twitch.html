@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audience de Twitch — Morgane</title>
+  <meta name="description" content="Les jeunes sont-ils le principal public de Twitch ? Enquête auprès de 142 personnes et régression multiple.">
+  <meta name="theme-color" content="#2f7d4f">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="hero">
+    <div class="container">
+      <a class="back" href="../index.html#projets">← Retour aux projets</a>
+      <p class="eyebrow">Projet universitaire · février 2025</p>
+      <h1>Qui regarde Twitch&nbsp;?</h1>
+      <p class="question">Les jeunes sont-ils le principal public de Twitch&nbsp;?</p>
+      <p class="meta">Python · pandas · statsmodels · seaborn · rapport rédigé en anglais</p>
+    </div>
+  </header>
+
+  <main id="contenu" class="container">
+    <section>
+      <h2>En bref</h2>
+      <ul class="stats">
+        <li><strong>222</strong><span>réponses au questionnaire</span></li>
+        <li><strong>142</strong><span>réponses complètes analysées</span></li>
+        <li><strong>2</strong><span>facteurs testés&nbsp;: âge et jeu vidéo</span></li>
+        <li><strong>R²&nbsp;=&nbsp;0,19</strong><span>part expliquée par le modèle</span></li>
+      </ul>
+    </section>
+
+    <section class="prose">
+      <h2>Contexte</h2>
+      <p>
+        Twitch a été créé en 2011 pour diffuser du jeu vidéo en direct. Comme on associe souvent
+        le jeu vidéo aux adolescents, on peut s'attendre à ce que le public de Twitch soit surtout
+        jeune.
+      </p>
+      <p><strong>Prédiction testée&nbsp;:</strong> les plus jeunes regardent Twitch plus souvent.</p>
+    </section>
+
+    <section class="prose">
+      <h2>Données</h2>
+      <p>
+        Les données viennent d'un questionnaire en ligne diffusé sur plusieurs plateformes&nbsp;:
+        tranche d'âge, genre, fréquence de visionnage de Twitch et fréquence de jeu vidéo
+        (échelles de 1 à 5).
+        Après suppression des réponses incomplètes, il reste 142 participants, en majorité
+        âgés de 18 à 24 ans.
+      </p>
+    </section>
+
+    <figure>
+      <img src="../images/twitch-description.png" width="1790" height="590" loading="lazy"
+           alt="Trois histogrammes : la plupart des répondants ont 18-24 ans ; la fréquence de visionnage de Twitch va surtout de « rarement » à « régulièrement » ; la majorité joue aux jeux vidéo tous les jours.">
+      <figcaption>Répartition des répondants&nbsp;: (a) âge, (b) fréquence de visionnage de Twitch, (c) fréquence de jeu.</figcaption>
+    </figure>
+
+    <section class="prose">
+      <h2>Méthode</h2>
+      <p>Une régression linéaire multiple (moindres carrés ordinaires)&nbsp;:</p>
+      <p><em>Visionnage de Twitch = β₀ + β₁ × âge + β₂ × temps de jeu + ε</em></p>
+    </section>
+
+    <section>
+      <h2>Résultats</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Variable</th><th>Coefficient</th><th>t</th><th>p</th><th>Effet</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Âge</td><td>+0,561</td><td>3,26</td><td>0,001</td><td class="verdict-ok">Positif et significatif</td></tr>
+            <tr><td>Temps de jeu</td><td>+0,318</td><td>3,66</td><td>&lt;&nbsp;0,001</td><td class="verdict-ok">Positif et significatif</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="narrow">
+        <img src="../images/twitch-forest-plot.png" width="664" height="316" loading="lazy"
+             alt="Forest plot : les coefficients de l'âge (environ 0,56) et du temps de jeu (environ 0,32) sont positifs, et leurs intervalles de confiance ne croisent pas zéro.">
+        <figcaption>Coefficients et intervalles de confiance à 95&nbsp;%.</figcaption>
+      </figure>
+
+      <div class="prose">
+        <h3>La prédiction n'est pas confirmée</h3>
+        <p>
+          Contrairement à ce que j'attendais, ce sont les participants <strong>plus âgés</strong>
+          qui regardent Twitch le plus souvent. Sans surprise, ceux qui jouent beaucoup aux jeux
+          vidéo regardent aussi plus Twitch.
+        </p>
+        <p>
+          Le modèle n'explique qu'environ 19&nbsp;% des différences&nbsp;: d'autres facteurs
+          comptent sûrement plus.
+        </p>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>Limites</h2>
+      <ul>
+        <li>L'échantillon est petit et dominé par les 18–24 ans.</li>
+        <li>Une corrélation ne prouve pas une cause.</li>
+        <li>D'autres variables, comme le genre, pourraient expliquer une partie des écarts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="links">
+        <a class="button" href="https://github.com/jinsulgi/Twitch-Users-Analysis">Voir le code et le rapport sur GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>© 2026 Morgane</p>
+  </footer>
+</body>
+</html>

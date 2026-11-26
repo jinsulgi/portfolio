@@ -32,11 +32,11 @@
   <main id="contenu" class="container">
     <section id="a-propos">
       <h2>À propos</h2>
-      <!-- À personnaliser : présente-toi en 2-3 phrases (formation, centres d'intérêt, ce que tu cherches). -->
       <p>
         Étudiante en science des données, j'aime partir de jeux de données réels
         — plateformes de streaming, articles de presse, paroles de chansons —
-        pour en tirer des analyses claires et reproductibles.
+        et mener le projet de bout en bout&nbsp;: collecte (questionnaire, web scraping,
+        datasets publics), nettoyage, tests statistiques et rapport.
       </p>
     </section>
 
@@ -46,34 +46,49 @@
         <article class="card">
           <h3>Anglicisation des paroles K&#8209;pop (2000–2022)</h3>
           <p>
-            Étude linguistique d'environ 30&nbsp;000 chansons K&#8209;pop issues du corpus Genius :
-            préparation et filtrage d'un dataset de 5 millions de chansons, puis mesure
-            du mélange de langues (CS_ratio) et de la richesse lexicale (TTR).
+            30&nbsp;462 chansons issues du corpus Genius&nbsp;: la part d'anglais augmente
+            nettement jusqu'en 2012 puis se stabilise, tandis que le vocabulaire anglais
+            devient moins varié.
           </p>
           <ul class="tags">
-            <li>Python</li><li>Jupyter</li><li>Analyse textuelle</li>
+            <li>Python</li><li>spaCy</li><li>Analyse textuelle</li><li>Spearman</li>
           </ul>
-          <a class="link" href="https://github.com/jinsulgi/2026-projet-personnel-LPSDD-AHMEDALI-Morgane">Voir le dépôt →</a>
+          <div class="links">
+            <a href="projets/kpop.html">Lire l'étude →</a>
+            <a href="https://github.com/jinsulgi/2026-projet-personnel-LPSDD-AHMEDALI-Morgane">Code</a>
+          </div>
         </article>
 
         <article class="card">
-          <h3>Analyse des utilisateurs Twitch</h3>
-          <!-- À compléter : question étudiée, données utilisées, principaux résultats. -->
-          <p>Analyse exploratoire des utilisateurs de la plateforme Twitch.</p>
+          <h3>Qui regarde Twitch&nbsp;?</h3>
+          <p>
+            Enquête auprès de 142 personnes et régression multiple&nbsp;: contrairement à
+            l'intuition, ce sont les participants plus âgés et les joueurs réguliers qui
+            regardent Twitch le plus souvent.
+          </p>
           <ul class="tags">
-            <li>Python</li><li>Jupyter</li><li>Analyse exploratoire</li>
+            <li>Python</li><li>statsmodels</li><li>Questionnaire</li><li>Régression</li>
           </ul>
-          <a class="link" href="https://github.com/jinsulgi/Twitch-Users-Analysis">Voir le dépôt →</a>
+          <div class="links">
+            <a href="projets/twitch.html">Lire l'étude →</a>
+            <a href="https://github.com/jinsulgi/Twitch-Users-Analysis">Code</a>
+          </div>
         </article>
 
         <article class="card">
-          <h3>Analyse d'articles Doctissimo</h3>
-          <!-- À compléter : question étudiée, données utilisées, principaux résultats. -->
-          <p>Analyse d'un corpus d'articles publiés sur Doctissimo.</p>
+          <h3>Doctissimo et le COVID&#8209;19</h3>
+          <p>
+            Près de 80&nbsp;000 articles collectés par web scraping et classés en 14 catégories&nbsp;:
+            le nombre de publications varie selon la période, mais la hausse ne touche pas
+            seulement certains sujets.
+          </p>
           <ul class="tags">
-            <li>Python</li><li>Jupyter</li><li>Analyse textuelle</li>
+            <li>Python</li><li>Web scraping</li><li>ANOVA</li><li>BeautifulSoup</li>
           </ul>
-          <a class="link" href="https://github.com/jinsulgi/Doctissimo-Articles-Analysis">Voir le dépôt →</a>
+          <div class="links">
+            <a href="projets/doctissimo.html">Lire l'étude →</a>
+            <a href="https://github.com/jinsulgi/Doctissimo-Articles-Analysis">Code</a>
+          </div>
         </article>
       </div>
     </section>
@@ -82,10 +97,15 @@
       <h2>Compétences</h2>
       <ul class="skills">
         <li>Python</li>
+        <li>pandas</li>
         <li>Jupyter Notebook</li>
-        <li>Nettoyage et préparation de données</li>
-        <li>Analyse exploratoire</li>
-        <li>Analyse textuelle et linguistique</li>
+        <li>Matplotlib &amp; seaborn</li>
+        <li>SciPy &amp; statsmodels</li>
+        <li>spaCy &amp; expressions régulières</li>
+        <li>Web scraping (requests, BeautifulSoup)</li>
+        <li>Conception de questionnaires</li>
+        <li>Régression, ANOVA, corrélations</li>
+        <li>Rapports en français et en anglais</li>
       </ul>
     </section>
 

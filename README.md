@@ -10,6 +10,7 @@ Site vitrine de mes projets en science des données, en HTML/CSS simple (aucune 
   - `twitch.html` : qui regarde Twitch ?
   - `doctissimo.html` : Doctissimo et le COVID-19
 - `images/` : les graphiques issus des notebooks de chaque projet
+  - `apercu.png` : l'image affichée quand le lien du site est partagé (LinkedIn, Discord…)
 - `style.css` : la mise en forme, avec thème sombre automatique
 - `favicon.svg` : l'icône d'onglet
 
